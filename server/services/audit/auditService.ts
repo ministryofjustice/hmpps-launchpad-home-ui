@@ -1,4 +1,4 @@
-import { auditService as auditClient } from '@ministryofjustice/hmpps-audit-client'
+import { SNSClient, PublishCommand } from '@aws-sdk/client-sns'
 import config from '../../config'
 import logger from '../../../logger'
 import { formatLogMessage } from '../../utils/utils'
@@ -34,20 +34,29 @@ export const auditService: AuditService = {
   audit: async ({ what, idToken, details }: AuditEvent) => {
     if (config.audit.enabled === 'true') {
       try {
-        await auditClient.sendAuditMessage({
+        const message = {
           action: what,
           who: idToken! ? idToken.sub : '',
           service: config.audit.serviceName,
-          details: JSON.stringify({
+          details: {
             ...details,
             bookingId: idToken! ? idToken.booking.id : '',
             agencyId: idToken! ? idToken.establishment.agency_id : '',
-          }),
+          },
+        }
+        const snsClient = new SNSClient()
+
+        const analyticsMessage = new PublishCommand({
+          TopicArn: process.env.PFS_SNS_ANALYTICS_ARN,
+          Message: JSON.stringify(message),
         })
+
+        const response = await snsClient.send(analyticsMessage)
+        logger.info(`Sent Message to PFS Web Analytics with id ${response.MessageId}`)
       } catch (error) {
         logger.error(
           formatLogMessage(
-            `Error logging user audit entry`,
+            `Error sending message to SNS topic!`,
             idToken! ? idToken.sub : '',
             idToken! ? idToken.establishment.agency_id : '',
           ),

@@ -69,6 +69,10 @@ generic-service:
       REDIS_AUTH_TOKEN: 'auth_token'
     sqs-hmpps-prisoner-audit-secret:
       AUDIT_SQS_QUEUE_URL: "sqs_queue_url"
+    hmpps-pfs-web-analytics-sns:
+      PFS_SNS_ANALYTICS_ARN: "analytics_arn"
+      PFS_SNS_AUDIT_ARN: "audit_arn"
+      PFS_SNS_COMMON_ARN: "common_arn"
 
   allowlist:
     groups:

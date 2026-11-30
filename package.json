@@ -52,6 +52,7 @@
     ]
   },
   "dependencies": {
+    "@aws-sdk/client-sns": "3.1181.0",
     "@ministryofjustice/eslint-config-hmpps": "^1.0.4",
     "@ministryofjustice/frontend": "^8.0.1",
     "@ministryofjustice/frontend-types": "2.0.3",
