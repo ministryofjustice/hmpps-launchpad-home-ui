@@ -35,7 +35,7 @@ export const auditService: AuditService = {
     if (config.audit.enabled === 'true') {
       try {
         const message = {
-          action: what,
+          what,
           who: idToken! ? idToken.sub : '',
           service: config.audit.serviceName,
           details: JSON.stringify({
