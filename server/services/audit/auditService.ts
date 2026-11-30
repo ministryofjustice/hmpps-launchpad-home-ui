@@ -38,11 +38,11 @@ export const auditService: AuditService = {
           action: what,
           who: idToken! ? idToken.sub : '',
           service: config.audit.serviceName,
-          details: {
+          details: JSON.stringify({
             ...details,
             bookingId: idToken! ? idToken.booking.id : '',
             agencyId: idToken! ? idToken.establishment.agency_id : '',
-          },
+          }),
         }
         const snsClient = new SNSClient()
 
