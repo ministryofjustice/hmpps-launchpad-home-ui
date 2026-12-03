@@ -1,14 +1,14 @@
 import type { Express, NextFunction, Request, Response } from 'express'
 import request from 'supertest'
 // TO BE REMOVED
-import { AgencyType } from '../../constants/agency'
+// import { AgencyType } from '../../constants/agency'
 import { AccountCodes } from '../../constants/transactions'
 
 import { createMockPrisonRegisterService, createMockPrisonService } from '../../services/testutils/mocks'
 
 import { balances } from '../../utils/mocks/balance'
 // TO BE REMOVED
-import { prison } from '../../utils/mocks/prison'
+// import { prison } from '../../utils/mocks/prison'
 import { damageObligation, offenderTransaction } from '../../utils/mocks/transactions'
 
 import { appWithAllRoutes } from '../testutils/appSetup'

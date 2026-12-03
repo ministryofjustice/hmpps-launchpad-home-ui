@@ -3,7 +3,7 @@ import { Request, Response, Router } from 'express'
 import i18next from 'i18next'
 import * as z from 'zod'
 // TO BE REMOVED
-import { AgencyType } from '../../constants/agency'
+// import { AgencyType } from '../../constants/agency'
 import { Features } from '../../constants/featureFlags'
 import { AccountCodes, AccountTypes, TransactionTypes } from '../../constants/transactions'
 import featureFlagMiddleware from '../../middleware/featureFlag/featureFlag'
