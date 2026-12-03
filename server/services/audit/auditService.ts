@@ -22,7 +22,7 @@ export const enum AUDIT_EVENTS {
 
 export interface AuditEvent {
   what: AUDIT_EVENTS
-  idToken?: { sub: string; establishment: { agency_id: string }; booking: { id: string } }
+  idToken?: { sub: string; establishment: { agency_id: string } }
   details?: object
 }
 
@@ -40,7 +40,6 @@ export const auditService: AuditService = {
           service: config.audit.serviceName,
           details: JSON.stringify({
             ...details,
-            bookingId: idToken! ? idToken.booking.id : '',
             agencyId: idToken! ? idToken.establishment.agency_id : '',
           }),
         })
