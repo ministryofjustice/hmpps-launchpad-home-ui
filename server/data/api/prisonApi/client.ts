@@ -169,6 +169,7 @@ export default class PrisonApiClient {
     }
   }
 
+  // TO BE REMOVED
   async getPrisonsByAgencyType(type: string, prisonerId: string, agencyId: string): Promise<Agency[] | null> {
     try {
       return await this.restClient.get(

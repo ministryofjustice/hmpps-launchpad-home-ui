@@ -5,6 +5,7 @@ import LaunchpadAuthClient from './api/launchpadAuth/client'
 import LocationApiClient from './api/locationApi/client'
 import NomisMappingApiClient from './api/nomisMappingApi/client'
 import PrisonApiClient from './api/prisonApi/client'
+import PrisonRegisterApiClient from './api/prisonRegisterApi/client'
 import PrisonerContactRegistryApiClient from './api/prisonerContactRegistryApi/client'
 import applicationInfoSupplier from '../applicationInfo'
 
@@ -17,6 +18,8 @@ export const dataAccess = () => ({
   applicationInfo: applicationInfoSupplier(),
   hmppsAuthClient: new HmppsAuthClient(new TokenStore(createRedisClient())),
   prisonApiClientBuilder: ((token: string) => new PrisonApiClient(token)) as RestClientBuilder<PrisonApiClient>,
+  prisonRegisterApiClientBuilder: ((token: string) =>
+    new PrisonRegisterApiClient(token)) as RestClientBuilder<PrisonRegisterApiClient>,
   incentivesApiClientBuilder: ((token: string) =>
     new IncentivesApiClient(token)) as RestClientBuilder<IncentivesApiClient>,
   adjudicationsApiClientBuilder: ((token: string) =>
@@ -40,5 +43,6 @@ export {
   LocationApiClient,
   NomisMappingApiClient,
   PrisonApiClient,
+  PrisonRegisterApiClient,
   PrisonerContactRegistryApiClient,
 }

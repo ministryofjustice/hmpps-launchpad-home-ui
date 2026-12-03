@@ -136,6 +136,7 @@ export default class PrisonService {
     return prisonApiClient.getBalances(bookingId, prisonerId, agencyId)
   }
 
+  // TO BE REMOVED
   async getPrisonsByAgencyType(type: string, prisonerId: string, agencyId: string) {
     logger.info(formatLogMessage(`Fetching prisons by agency type: ${type}`, prisonerId, agencyId))
     const token = await this.hmppsAuthClient.getSystemClientToken()

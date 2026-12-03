@@ -63,6 +63,7 @@ describe('PrisonApiClient', () => {
     })
   })
 
+  // TO BE REMOVED
   describe('getPrisonsByAgencyType', () => {
     it('should retrieve a list of prisons filtered by agency type using the correct API endpoint', async () => {
       const mockResponse = true

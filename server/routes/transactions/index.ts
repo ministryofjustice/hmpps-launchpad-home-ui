@@ -2,6 +2,7 @@ import { endOfMonth, isFuture, startOfMonth } from 'date-fns'
 import { Request, Response, Router } from 'express'
 import i18next from 'i18next'
 import * as z from 'zod'
+// TO BE REMOVED
 import { AgencyType } from '../../constants/agency'
 import { Features } from '../../constants/featureFlags'
 import { AccountCodes, AccountTypes, TransactionTypes } from '../../constants/transactions'
@@ -47,11 +48,13 @@ export default function routes(services: Services): Router {
       idToken.sub,
       idToken.establishment.agency_id,
     )
-    const prisons = await services.prisonService.getPrisonsByAgencyType(
-      AgencyType.INST,
-      idToken.sub,
-      idToken.establishment.agency_id,
-    )
+    // TO BE REMOVED
+    // const prisons = await services.prisonService.getPrisonsByAgencyType(
+    //   AgencyType.INST,
+    //   idToken.sub,
+    //   idToken.establishment.agency_id,
+    // )
+
     const transactions = await services.prisonService.getTransactions(
       idToken.sub,
       accountCode,
@@ -59,9 +62,14 @@ export default function routes(services: Services): Router {
       dateRangeTo,
       req.user.idToken.establishment.agency_id,
     )
+    const prisons = await services.prisonRegisterService.getAgencyDescriptions(
+      transactions.map(transaction => transaction.agencyId),
+      idToken.sub,
+      idToken.establishment.agency_id,
+    )
 
     const transactionsWithPrison = transactions.map(transaction => {
-      const prisonDescription = prisons.find(p => p.agencyId === transaction.agencyId)?.description || ''
+      const prisonDescription = prisons.get(transaction.agencyId) || ''
       return { ...transaction, prison: prisonDescription }
     })
 
@@ -102,18 +110,18 @@ export default function routes(services: Services): Router {
       idToken.sub,
       idToken.establishment.agency_id,
     )
-    const prisons = await services.prisonService.getPrisonsByAgencyType(
-      AgencyType.INST,
+    const { damageObligations } = await services.prisonService.getDamageObligations(
       idToken.sub,
       idToken.establishment.agency_id,
     )
-    const { damageObligations } = await services.prisonService.getDamageObligations(
+    const prisons = await services.prisonRegisterService.getAgencyDescriptions(
+      damageObligations.filter(obligation => obligation.status === 'ACTIVE').map(obligation => obligation.prisonId),
       idToken.sub,
       idToken.establishment.agency_id,
     )
 
     const damageObligationsWithPrison = damageObligations.map(damageObligation => {
-      const prisonDescription = prisons.find(p => p.agencyId === damageObligation.prisonId)?.description || ''
+      const prisonDescription = prisons.get(damageObligation.prisonId) || ''
       return { ...damageObligation, prison: prisonDescription }
     })
 
