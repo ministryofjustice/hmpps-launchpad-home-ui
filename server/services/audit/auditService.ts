@@ -1,7 +1,9 @@
-import { SNSClient, PublishCommand } from '@aws-sdk/client-sns'
+import createAnalyticsService from '@ministryofjustice/hmpps-prisoner-facing-web-analytics'
 import config from '../../config'
 import logger from '../../../logger'
 import { formatLogMessage } from '../../utils/utils'
+
+const analyticsService = createAnalyticsService(logger) // Where logger is a bunyan logger or console
 
 export const enum AUDIT_EVENTS {
   ERROR_PAGE = 'ERROR_PAGE',
@@ -44,14 +46,7 @@ export const auditService: AuditService = {
             agencyId: idToken! ? idToken.establishment.agency_id : '',
           }),
         }
-        const snsClient = new SNSClient()
-
-        const analyticsMessage = new PublishCommand({
-          TopicArn: process.env.PFS_SNS_ANALYTICS_ARN,
-          Message: JSON.stringify(message),
-        })
-
-        const response = await snsClient.send(analyticsMessage)
+        const response = await analyticsService.logAnalytics(message)
         logger.info(`Sent Message to PFS Web Analytics with id ${response.MessageId}`)
       } catch (error) {
         logger.error(

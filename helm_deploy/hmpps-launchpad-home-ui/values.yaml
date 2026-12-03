@@ -44,7 +44,7 @@ generic-service:
     REDIS_TLS_ENABLED: 'true'
     TOKEN_VERIFICATION_ENABLED: 'true'
     REFRESH_CHECK_TIMEOUT_IN_MINUTES: 1
-    AUDIT_ENABLED: 'false'
+    PFS_WEB_ANALYTICS_ENABLED: 'true'
     AUDIT_SERVICE_NAME: 'hmpps-launchpad-home-ui'
     AUDIT_SQS_REGION: 'eu-west-2'
 

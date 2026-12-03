@@ -52,15 +52,14 @@
     ]
   },
   "dependencies": {
-    "@aws-sdk/client-sns": "3.1181.0",
     "@ministryofjustice/eslint-config-hmpps": "^1.0.4",
     "@ministryofjustice/frontend": "^8.0.1",
     "@ministryofjustice/frontend-types": "2.0.3",
-    "@ministryofjustice/hmpps-audit-client": "1.1.3",
     "@ministryofjustice/hmpps-azure-telemetry": "^1.3.0",
     "@ministryofjustice/hmpps-monitoring": "2.1.0",
     "@ministryofjustice/hmpps-prisoner-auth": "0.0.13",
     "@ministryofjustice/hmpps-prisoner-facing-components": "0.0.17",
+    "@ministryofjustice/hmpps-prisoner-facing-web-analytics": "0.0.1",
     "@sentry/node": "^11.14.0",
     "@sentry/profiling-node": "^11.14.0",
     "agentkeepalive": "^4.6.0",
