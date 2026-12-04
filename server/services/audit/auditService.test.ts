@@ -3,7 +3,7 @@ import { AUDIT_EVENTS, auditService } from './auditService'
 import config from '../../config'
 
 const clientSpy = jest.spyOn(auditClient, 'sendAuditMessage')
-const idToken = { sub: 'user', booking: { id: '1' }, establishment: { agency_id: '2' } }
+const idToken = { sub: 'user', establishment: { agency_id: '2' } }
 
 describe('auditService', () => {
   describe('audit', () => {
@@ -30,7 +30,6 @@ describe('auditService', () => {
         who: 'user',
         service: 'hmpps-launchpad-home-ui',
         details: JSON.stringify({
-          bookingId: '1',
           agencyId: '2',
         }),
       })
@@ -49,7 +48,6 @@ describe('auditService', () => {
         details: JSON.stringify({
           page: '1',
           sort: 'asc',
-          bookingId: '1',
           agencyId: '2',
         }),
       })
