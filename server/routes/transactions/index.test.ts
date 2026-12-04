@@ -52,11 +52,12 @@ describe('GET /transactions', () => {
     jest.clearAllMocks()
 
     auditServiceSpy.mockResolvedValue()
-    prisonRegisterService.getAgencyDescriptions.mockResolvedValue(
-      new Map([
-        ['CKI', 'Cookham Wood (HMP)'],
-        ['FMI', 'Foston Hall (HMP)'],
-      ]),
+    prisonRegisterService.getAgencyDescription.mockImplementation(
+      async agencyId =>
+        new Map([
+          ['CKI', 'Cookham Wood (HMP)'],
+          ['FMI', 'Foston Hall (HMP)'],
+        ]).get(agencyId) || '',
     )
     app = appWithAllRoutes({
       services: { prisonService, prisonRegisterService },
@@ -72,11 +73,7 @@ describe('GET /transactions', () => {
     expect(res.status).toBe(200)
     expect(res.text).toContain('Cookham Wood (HMP)')
     expect(mockServices.prisonService.getBalances).toHaveBeenCalledWith('12345', 'sub', '67890')
-    expect(mockServices.prisonRegisterService.getAgencyDescriptions).toHaveBeenCalledWith(
-      [offenderTransaction.agencyId],
-      'sub',
-      '67890',
-    )
+    expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith(offenderTransaction.agencyId)
     expect(mockServices.prisonService.getTransactions).toHaveBeenCalledWith(
       'sub',
       AccountCodes.SPENDS,
@@ -139,11 +136,7 @@ describe('GET /transactions', () => {
 
     expect(res.status).toBe(200)
     expect(mockServices.prisonService.getBalances).toHaveBeenCalledWith('12345', 'sub', '67890')
-    expect(mockServices.prisonRegisterService.getAgencyDescriptions).toHaveBeenCalledWith(
-      [offenderTransaction.agencyId],
-      'sub',
-      '67890',
-    )
+    expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith(offenderTransaction.agencyId)
     expect(mockServices.prisonService.getTransactions).toHaveBeenCalledWith(
       'sub',
       AccountCodes.PRIVATE,
@@ -183,11 +176,7 @@ describe('GET /transactions', () => {
 
     expect(res.status).toBe(200)
     expect(mockServices.prisonService.getBalances).toHaveBeenCalledWith('12345', 'sub', '67890')
-    expect(mockServices.prisonRegisterService.getAgencyDescriptions).toHaveBeenCalledWith(
-      [offenderTransaction.agencyId],
-      'sub',
-      '67890',
-    )
+    expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith(offenderTransaction.agencyId)
     expect(mockServices.prisonService.getTransactions).toHaveBeenCalledWith(
       'sub',
       AccountCodes.SAVINGS,
@@ -230,17 +219,14 @@ describe('GET /transactions', () => {
     expect(res.status).toBe(200)
     expect(res.text).toContain('Foston Hall (HMP)')
     expect(mockServices.prisonService.getBalances).toHaveBeenCalledWith('12345', 'sub', '67890')
-    expect(mockServices.prisonRegisterService.getAgencyDescriptions).toHaveBeenCalledWith(
-      [damageObligation.prisonId],
-      'sub',
-      '67890',
-    )
+    expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith(damageObligation.prisonId)
     expect(mockServices.prisonService.getDamageObligations).toHaveBeenCalledWith('sub', '67890')
   })
 
   it('renders descriptions for each transaction agency and handles missing IDs', async () => {
     prisonService.getBalances.mockResolvedValue(balances)
     prisonService.getTransactions.mockResolvedValue([
+      { ...offenderTransaction, relatedOffenderTransactions: [] },
       { ...offenderTransaction, relatedOffenderTransactions: [] },
       { ...offenderTransaction, agencyId: 'FMI', relatedOffenderTransactions: [] },
       { ...offenderTransaction, agencyId: undefined, relatedOffenderTransactions: [] },
@@ -251,13 +237,15 @@ describe('GET /transactions', () => {
     expect(res.status).toBe(200)
     expect(res.text).toContain('Cookham Wood (HMP)')
     expect(res.text).toContain('Foston Hall (HMP)')
-    expect(prisonRegisterService.getAgencyDescriptions).toHaveBeenCalledWith(['CKI', 'FMI', undefined], 'sub', '67890')
+    expect(prisonRegisterService.getAgencyDescription).toHaveBeenCalledTimes(2)
+    expect(prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith('CKI')
+    expect(prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith('FMI')
   })
 
   it('surfaces failures to retrieve agency descriptions', async () => {
     prisonService.getBalances.mockResolvedValue(balances)
     prisonService.getTransactions.mockResolvedValue([offenderTransaction])
-    prisonRegisterService.getAgencyDescriptions.mockRejectedValue(new Error('Register unavailable'))
+    prisonRegisterService.getAgencyDescription.mockRejectedValue(new Error('Register unavailable'))
 
     const res = await request(app).get('/transactions')
 
@@ -292,7 +280,7 @@ describe('GET /transactions', () => {
 
       expect(res.status).toBe(200)
       expect(mockServices.prisonService.getBalances).toHaveBeenCalled()
-      expect(mockServices.prisonRegisterService.getAgencyDescriptions).toHaveBeenCalled()
+      expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalled()
       expect(mockServices.prisonService.getTransactions).toHaveBeenCalled()
       expect(auditServiceSpy).toHaveBeenCalledTimes(1)
     })
@@ -304,7 +292,7 @@ describe('GET /transactions', () => {
       expect(res.status).toBe(302)
       expect(res.headers.location).toBe(baseUrl)
       expect(mockServices.prisonService.getBalances).not.toHaveBeenCalled()
-      expect(mockServices.prisonRegisterService.getAgencyDescriptions).not.toHaveBeenCalled()
+      expect(mockServices.prisonRegisterService.getAgencyDescription).not.toHaveBeenCalled()
       expect(mockServices.prisonService.getTransactions).not.toHaveBeenCalled()
       expect(auditServiceSpy).not.toHaveBeenCalled()
     })

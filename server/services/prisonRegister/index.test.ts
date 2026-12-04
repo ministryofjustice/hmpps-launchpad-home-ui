@@ -17,32 +17,26 @@ describe('PrisonRegisterService', () => {
     service = new PrisonRegisterService(auth, factory)
   })
 
-  it('fetches each distinct agency once and keeps missing descriptions blank', async () => {
-    client.getAgency.mockImplementation(async id => (id === 'MDI' ? { agencyId: id, description: 'Moorland' } : null))
+  it('fetches the description for an agency', async () => {
+    client.getAgency.mockResolvedValue({ agencyId: 'MDI', description: 'Moorland' })
 
-    const result = await service.getAgencyDescriptions(['MDI', 'MDI', 'UNKNOWN', '', undefined], 'prisoner', 'current')
+    const result = await service.getAgencyDescription('MDI')
 
-    expect(result).toEqual(
-      new Map([
-        ['MDI', 'Moorland'],
-        ['UNKNOWN', ''],
-      ]),
-    )
+    expect(result).toBe('Moorland')
     expect(auth.getSystemClientToken).toHaveBeenCalledTimes(1)
     expect(factory).toHaveBeenCalledWith('token')
-    expect(client.getAgency).toHaveBeenCalledTimes(2)
-    expect(client.getAgency).toHaveBeenCalledWith('MDI', 'prisoner', 'current')
-    expect(client.getAgency).toHaveBeenCalledWith('UNKNOWN', 'prisoner', 'current')
+    expect(client.getAgency).toHaveBeenCalledTimes(1)
+    expect(client.getAgency).toHaveBeenCalledWith('MDI')
   })
 
-  it('does not contact the register for an empty list', async () => {
-    await expect(service.getAgencyDescriptions([], 'prisoner', 'current')).resolves.toEqual(new Map())
-    expect(auth.getSystemClientToken).not.toHaveBeenCalled()
-    expect(factory).not.toHaveBeenCalled()
+  it.each([undefined, null, ''])('keeps a missing description (%s) blank', async description => {
+    client.getAgency.mockResolvedValue({ agencyId: 'MDI', description })
+
+    await expect(service.getAgencyDescription('MDI')).resolves.toBe('')
   })
 
   it('propagates lookup errors', async () => {
     client.getAgency.mockRejectedValue(new Error('Register unavailable'))
-    await expect(service.getAgencyDescriptions(['MDI'], 'prisoner', 'current')).rejects.toThrow('Register unavailable')
+    await expect(service.getAgencyDescription('MDI')).rejects.toThrow('Register unavailable')
   })
 })

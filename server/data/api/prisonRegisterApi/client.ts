@@ -17,18 +17,7 @@ export default class PrisonRegisterApiClient {
     this.restClient = new RestClient('prisonRegisterApiClient', apiConfig, token)
   }
 
-  async getAgency(agencyId: string, prisonerId: string, currentAgencyId: string): Promise<AgencyDetails | null> {
-    try {
-      return await this.restClient.get(
-        { path: `/api/agencies/${encodeURIComponent(agencyId)}` },
-        prisonerId,
-        currentAgencyId,
-      )
-    } catch (error) {
-      if (typeof error === 'object' && error !== null && 'status' in error && error.status === 404) {
-        return null
-      }
-      throw error
-    }
+  async getAgency(agencyId: string): Promise<AgencyDetails> {
+    return this.restClient.get({ path: `/api/agencies/${encodeURIComponent(agencyId)}` })
   }
 }

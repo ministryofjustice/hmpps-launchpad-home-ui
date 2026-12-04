@@ -17,6 +17,17 @@ import config from '../../config'
 export default function routes(services: Services): Router {
   const router = Router()
 
+  const getPrisonDescriptions = async (agencyIds: string[]) => {
+    const uniqueIds = [...new Set(agencyIds.filter(Boolean))]
+    const entries = await Promise.all(
+      uniqueIds.map(async agencyId => {
+        const description = await services.prisonRegisterService.getAgencyDescription(agencyId)
+        return [agencyId, description] as const
+      }),
+    )
+    return new Map(entries)
+  }
+
   const renderTransactions = async (
     req: Request,
     res: Response,
@@ -54,11 +65,7 @@ export default function routes(services: Services): Router {
       dateRangeTo,
       req.user.idToken.establishment.agency_id,
     )
-    const prisons = await services.prisonRegisterService.getAgencyDescriptions(
-      transactions.map(transaction => transaction.agencyId),
-      idToken.sub,
-      idToken.establishment.agency_id,
-    )
+    const prisons = await getPrisonDescriptions(transactions.map(transaction => transaction.agencyId))
 
     const transactionsWithPrison = transactions.map(transaction => {
       const prisonDescription = prisons.get(transaction.agencyId) || ''
@@ -106,10 +113,8 @@ export default function routes(services: Services): Router {
       idToken.sub,
       idToken.establishment.agency_id,
     )
-    const prisons = await services.prisonRegisterService.getAgencyDescriptions(
+    const prisons = await getPrisonDescriptions(
       damageObligations.filter(obligation => obligation.status === 'ACTIVE').map(obligation => obligation.prisonId),
-      idToken.sub,
-      idToken.establishment.agency_id,
     )
 
     const damageObligationsWithPrison = damageObligations.map(damageObligation => {

@@ -1,6 +1,5 @@
 import logger from '../../../logger'
 import { HmppsAuthClient, PrisonRegisterApiClient, RestClientBuilder } from '../../data'
-import { formatLogMessage } from '../../utils/utils'
 
 export default class PrisonRegisterService {
   constructor(
@@ -8,15 +7,12 @@ export default class PrisonRegisterService {
     private readonly prisonRegisterApiClientFactory: RestClientBuilder<PrisonRegisterApiClient>,
   ) {}
 
-  async getAgencyDescriptions(agencyIds: (string | null | undefined)[], prisonerId: string, currentAgencyId: string) {
-    const uniqueIds = [...new Set(agencyIds.filter((id): id is string => Boolean(id)))]
-    if (uniqueIds.length === 0) return new Map<string, string>()
-
+  async getAgencyDescription(agencyId: string) {
     const token = await this.hmppsAuthClient.getSystemClientToken()
     const client = this.prisonRegisterApiClientFactory(token)
 
-    logger.info(formatLogMessage('Fetching agency descriptions', prisonerId, currentAgencyId))
-    const agencies = await Promise.all(uniqueIds.map(id => client.getAgency(id, prisonerId, currentAgencyId)))
-    return new Map(uniqueIds.map((id, index) => [id, agencies[index]?.description || '']))
+    logger.info(`Fetching agency description for ${agencyId}`)
+    const agency = await client.getAgency(agencyId)
+    return agency.description || ''
   }
 }

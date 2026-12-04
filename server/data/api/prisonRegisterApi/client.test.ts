@@ -1,19 +1,29 @@
 import nock from 'nock'
-import config from '../../../config'
 import PrisonRegisterApiClient from './client'
 
+jest.mock('../../../config', () => {
+  const config = jest.requireActual('../../../config').default
+  return {
+    ...config,
+    apis: {
+      ...config.apis,
+      prisonRegister: {
+        ...config.apis.prisonRegister,
+        url: 'http://prison-register.test/',
+      },
+    },
+  }
+})
+
 describe('PrisonRegisterApiClient', () => {
-  const originalUrl = config.apis.prisonRegister.url
   const url = 'http://prison-register.test'
   let client: PrisonRegisterApiClient
 
   beforeEach(() => {
-    config.apis.prisonRegister.url = `${url}/`
     client = new PrisonRegisterApiClient('system-token')
   })
 
   afterEach(() => {
-    config.apis.prisonRegister.url = originalUrl
     nock.cleanAll()
   })
 
@@ -24,17 +34,17 @@ describe('PrisonRegisterApiClient', () => {
       .matchHeader('Authorization', 'Bearer system-token')
       .reply(200, agency)
 
-    await expect(client.getAgency('SHEFCC', 'prisoner', 'current')).resolves.toEqual(agency)
+    await expect(client.getAgency('SHEFCC')).resolves.toEqual(agency)
     expect(scope.isDone()).toBe(true)
   })
 
-  it('returns null for an unknown agency', async () => {
+  it('propagates a 404 for an unknown agency', async () => {
     nock(url).get('/api/agencies/UNKNOWN').reply(404)
-    await expect(client.getAgency('UNKNOWN', 'prisoner', 'current')).resolves.toBeNull()
+    await expect(client.getAgency('UNKNOWN')).rejects.toMatchObject({ status: 404 })
   })
 
   it('propagates other API errors', async () => {
     nock(url).get('/api/agencies/MDI').reply(403)
-    await expect(client.getAgency('MDI', 'prisoner', 'current')).rejects.toMatchObject({ status: 403 })
+    await expect(client.getAgency('MDI')).rejects.toMatchObject({ status: 403 })
   })
 })
