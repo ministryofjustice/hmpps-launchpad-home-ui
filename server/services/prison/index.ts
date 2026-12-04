@@ -136,20 +136,6 @@ export default class PrisonService {
     return prisonApiClient.getBalances(bookingId, prisonerId, agencyId)
   }
 
-  // TO BE REMOVED
-  async getPrisonsByAgencyType(type: string, prisonerId: string, agencyId: string) {
-    logger.info(formatLogMessage(`Fetching prisons by agency type: ${type}`, prisonerId, agencyId))
-    const token = await this.hmppsAuthClient.getSystemClientToken()
-    const prisonApiClient = this.prisonApiClientFactory(token)
-
-    try {
-      return await prisonApiClient.getPrisonsByAgencyType(type, prisonerId, agencyId)
-    } catch (error) {
-      logger.error(formatLogMessage(`Error fetching prisons by agency type: ${type}`, prisonerId, agencyId), error)
-      throw new Error('Failed to fetch prisons by agency type')
-    }
-  }
-
   async getDamageObligations(prisonerId: string, agencyId: string) {
     logger.info(formatLogMessage(`Fetching damage obligations for userId: ${prisonerId}`, prisonerId, agencyId))
     const token = await this.hmppsAuthClient.getSystemClientToken()

@@ -242,12 +242,6 @@ const damageObligations = [
   },
 ]
 
-// TO BE REMOVED
-const prisonsByAgencyType = [
-  { agencyId: 'BWI', description: 'Berwyn (HMP)' },
-  { agencyId: 'CFI', description: 'Cardiff (HMP)' },
-]
-
 const agencies = [
   { agencyId: 'BWI', description: 'Berwyn (HMP)' },
   { agencyId: 'CFI', description: 'Cardiff (HMP)' },
@@ -303,21 +297,6 @@ export default {
           damageObligations: 24,
           currency: 'GBP',
         },
-      },
-    }),
-
-  // TO BE REMOVED
-  // Prison API - Agency list used to map transaction rows to prisons
-  stubGetPrisonsByAgencyType: () =>
-    stubFor({
-      request: {
-        method: 'GET',
-        urlPattern: '/api/agencies/type/INST',
-      },
-      response: {
-        status: 200,
-        headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-        jsonBody: prisonsByAgencyType,
       },
     }),
 

@@ -2,8 +2,6 @@ import { endOfMonth, isFuture, startOfMonth } from 'date-fns'
 import { Request, Response, Router } from 'express'
 import i18next from 'i18next'
 import * as z from 'zod'
-// TO BE REMOVED
-// import { AgencyType } from '../../constants/agency'
 import { Features } from '../../constants/featureFlags'
 import { AccountCodes, AccountTypes, TransactionTypes } from '../../constants/transactions'
 import featureFlagMiddleware from '../../middleware/featureFlag/featureFlag'
@@ -48,12 +46,6 @@ export default function routes(services: Services): Router {
       idToken.sub,
       idToken.establishment.agency_id,
     )
-    // TO BE REMOVED
-    // const prisons = await services.prisonService.getPrisonsByAgencyType(
-    //   AgencyType.INST,
-    //   idToken.sub,
-    //   idToken.establishment.agency_id,
-    // )
 
     const transactions = await services.prisonService.getTransactions(
       idToken.sub,
