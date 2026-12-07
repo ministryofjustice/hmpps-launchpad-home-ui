@@ -6,6 +6,7 @@ import {
   LocationService,
   NomisMappingService,
   PrisonService,
+  PrisonRegisterService,
   PrisonerContactRegistryService,
 } from '..'
 
@@ -24,6 +25,9 @@ export const createMockNomisMappingService = () =>
   new NomisMappingService(null, null) as jest.Mocked<NomisMappingService>
 
 export const createMockPrisonService = () => new PrisonService(null, null) as jest.Mocked<PrisonService>
+
+export const createMockPrisonRegisterService = () =>
+  new PrisonRegisterService(null, null) as jest.Mocked<PrisonRegisterService>
 
 export const createMockPrisonerContactRegistryService = () =>
   new PrisonerContactRegistryService(null, null) as jest.Mocked<PrisonerContactRegistryService>
