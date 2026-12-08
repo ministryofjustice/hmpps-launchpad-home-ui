@@ -1,6 +1,7 @@
 import { dataAccess } from '../data'
 
 import AdjudicationsService from './adjudications'
+import HmppsVisitAllocationService from './hmppsVisitAllocation'
 import IncentivesService from './incentives'
 import LaunchpadAuthService from './launchpadAuth'
 import LinksService from './links'
@@ -16,6 +17,7 @@ export const services = () => {
   const {
     applicationInfo,
     hmppsAuthClient,
+    hmppsVisitAllocationApiClientBuilder,
     adjudicationsApiClientBuilder,
     incentivesApiClientBuilder,
     launchpadAuthClientBuilder,
@@ -27,6 +29,10 @@ export const services = () => {
   } = dataAccess()
 
   const adjudicationsService = new AdjudicationsService(hmppsAuthClient, adjudicationsApiClientBuilder)
+  const hmppsVisitAllocationService = new HmppsVisitAllocationService(
+    hmppsAuthClient,
+    hmppsVisitAllocationApiClientBuilder,
+  )
   const incentivesService = new IncentivesService(hmppsAuthClient, incentivesApiClientBuilder)
   const launchpadAuthService = new LaunchpadAuthService(hmppsAuthClient, launchpadAuthClientBuilder)
   const linksService = new LinksService()
@@ -42,6 +48,7 @@ export const services = () => {
   return {
     applicationInfo,
     adjudicationsService,
+    hmppsVisitAllocationService,
     incentivesService,
     launchpadAuthService,
     linksService,
@@ -55,6 +62,7 @@ export const services = () => {
 
 export {
   AdjudicationsService,
+  HmppsVisitAllocationService,
   IncentivesService,
   LaunchpadAuthService,
   LinksService,

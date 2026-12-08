@@ -90,24 +90,6 @@ describe('PrisonApiClient', () => {
     })
   })
 
-  describe('getVisitBalances', () => {
-    it('should fetch visit balances for a specific prisoner using the correct API endpoint', async () => {
-      const mockResponse = true
-      ;(mockRestClient.get as jest.Mock).mockResolvedValue(mockResponse)
-
-      const response = await prisonApiClient.getVisitBalances(mockPrisonerId, mockAgencyId)
-
-      expect(mockRestClient.get).toHaveBeenCalledWith(
-        {
-          path: `/api/bookings/offenderNo/${mockPrisonerId}/visit/balances`,
-        },
-        mockPrisonerId,
-        mockAgencyId,
-      )
-      expect(response).toEqual(mockResponse)
-    })
-  })
-
   describe('getEventsSummary', () => {
     it('Should return correct description for Activities', async () => {
       const mockResponse = [

@@ -376,20 +376,20 @@ export default {
       },
     }),
 
-  // Prison API - Visit Balances endpoint
-  stubGetVisitBalances: (prisonerId = 'G3682UE') =>
+  // HMPPS Visit Allocation API - prisoner visit balance endpoint
+  stubGetVisitAllocationBalance: (prisonerId = 'G3682UE') =>
     stubFor({
       request: {
         method: 'GET',
-        urlPattern: `/api/bookings/offenderNo/${prisonerId}/visit/balances`,
+        url: `/visits/allocation/prisoner/${prisonerId}/balance`,
       },
       response: {
         status: 200,
         headers: { 'Content-Type': 'application/json;charset=UTF-8' },
         jsonBody: {
           prisonerId,
-          remainingVo: 10,
-          remainingPvo: 5,
+          voBalance: 10,
+          pvoBalance: 5,
         },
       },
     }),

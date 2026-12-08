@@ -4,7 +4,7 @@ import logger from '../../../logger'
 
 import { DateFormats } from '../../constants/date'
 
-import { Account, VisitBalances } from '../../@types/prisonApiTypes'
+import { Account } from '../../@types/prisonApiTypes'
 import { HmppsAuthClient, PrisonApiClient, RestClientBuilder } from '../../data'
 import Timetable from '../../data/timetable'
 import { formatLogMessage } from '../../utils/utils'
@@ -158,13 +158,5 @@ export default class PrisonService {
     const prisonApiClient = this.prisonApiClientFactory(token)
 
     return prisonApiClient.getNextVisit(bookingId, prisonerId, agencyId)
-  }
-
-  async getVisitBalances(prisonerId: string, agencyId: string): Promise<VisitBalances | null> {
-    logger.info(formatLogMessage(`Fetching visit balances for prisonerId: ${prisonerId}`, prisonerId, agencyId))
-    const token = await this.hmppsAuthClient.getSystemClientToken()
-    const prisonApiClient = this.prisonApiClientFactory(token)
-
-    return prisonApiClient.getVisitBalances(prisonerId, agencyId)
   }
 }

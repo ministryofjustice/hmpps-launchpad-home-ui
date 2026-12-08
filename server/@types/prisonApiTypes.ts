@@ -7,4 +7,3 @@ export type OffenderTransactionHistoryDto = components['schemas']['OffenderTrans
 export type ScheduledEvent = components['schemas']['ScheduledEvent']
 export type UserDetail = components['schemas']['UserDetail']
 export type VisitDetails = components['schemas']['VisitDetails']
-export type VisitBalances = components['schemas']['VisitBalances']
