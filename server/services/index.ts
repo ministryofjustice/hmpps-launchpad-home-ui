@@ -7,6 +7,7 @@ import LinksService from './links'
 import LocationService from './location'
 import NomisMappingService from './nomisMapping'
 import PrisonService from './prison'
+import PrisonRegisterService from './prisonRegister'
 import PrisonerContactRegistryService from './prisonerContactRegistry'
 
 export type Services = ReturnType<typeof services>
@@ -21,6 +22,7 @@ export const services = () => {
     locationApiClientBuilder,
     nomisMappingApiClientBuilder,
     prisonApiClientBuilder,
+    prisonRegisterApiClientBuilder,
     prisonerContactRegistryApiClientBuilder,
   } = dataAccess()
 
@@ -31,6 +33,7 @@ export const services = () => {
   const locationService = new LocationService(hmppsAuthClient, locationApiClientBuilder)
   const nomisMappingService = new NomisMappingService(hmppsAuthClient, nomisMappingApiClientBuilder)
   const prisonService = new PrisonService(hmppsAuthClient, prisonApiClientBuilder)
+  const prisonRegisterService = new PrisonRegisterService(hmppsAuthClient, prisonRegisterApiClientBuilder)
   const prisonerContactRegistryService = new PrisonerContactRegistryService(
     hmppsAuthClient,
     prisonerContactRegistryApiClientBuilder,
@@ -46,6 +49,7 @@ export const services = () => {
     nomisMappingService,
     prisonerContactRegistryService,
     prisonService,
+    prisonRegisterService,
   }
 }
 
@@ -58,4 +62,5 @@ export {
   NomisMappingService,
   PrisonerContactRegistryService,
   PrisonService,
+  PrisonRegisterService,
 }

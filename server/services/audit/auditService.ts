@@ -1,4 +1,4 @@
-import createAnalyticsService from '@ministryofjustice/hmpps-prisoner-facing-web-analytics'
+import { createAnalyticsService } from '@ministryofjustice/hmpps-prisoner-facing-web-analytics'
 import config from '../../config'
 import logger from '../../../logger'
 import { formatLogMessage } from '../../utils/utils'
@@ -24,7 +24,7 @@ export const enum AUDIT_EVENTS {
 
 export interface AuditEvent {
   what: AUDIT_EVENTS
-  idToken?: { sub: string; establishment: { agency_id: string }; booking: { id: string } }
+  idToken?: { sub: string; establishment: { agency_id: string } }
   details?: object
 }
 
@@ -40,21 +40,16 @@ export const auditService: AuditService = {
           what,
           who: idToken! ? idToken.sub : '',
           service: config.audit.serviceName,
-          details: JSON.stringify({
+          details: {
             ...details,
-            bookingId: idToken! ? idToken.booking.id : '',
             agencyId: idToken! ? idToken.establishment.agency_id : '',
-          }),
+          },
         }
         const response = await analyticsService.logAnalytics(message)
         logger.info(`Sent Message to PFS Web Analytics with id ${response.MessageId}`)
       } catch (error) {
         logger.error(
-          formatLogMessage(
-            `Error sending message to SNS topic!`,
-            idToken! ? idToken.sub : '',
-            idToken! ? idToken.establishment.agency_id : '',
-          ),
+          formatLogMessage(`Error sending message to SNS topic!`, idToken! ? idToken.establishment.agency_id : ''),
           error,
         )
       }

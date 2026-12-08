@@ -63,25 +63,6 @@ describe('PrisonApiClient', () => {
     })
   })
 
-  describe('getPrisonsByAgencyType', () => {
-    it('should retrieve a list of prisons filtered by agency type using the correct API endpoint', async () => {
-      const mockResponse = true
-      ;(mockRestClient.get as jest.Mock).mockResolvedValue(mockResponse)
-
-      const type = 'type'
-      const response = await prisonApiClient.getPrisonsByAgencyType(type, mockPrisonerId, mockAgencyId)
-
-      expect(mockRestClient.get).toHaveBeenCalledWith(
-        {
-          path: `/api/agencies/type/${type}`,
-        },
-        mockPrisonerId,
-        mockAgencyId,
-      )
-      expect(response).toEqual(mockResponse)
-    })
-  })
-
   describe('getTransactionsForDateRange', () => {
     it('should retrieve transaction history for a prisoner within a specific date range using the correct API endpoint', async () => {
       const mockResponse = true

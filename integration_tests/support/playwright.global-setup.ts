@@ -43,7 +43,7 @@ export default async function globalSetup() {
       // eslint-disable-next-line no-await-in-loop
       await Promise.all(profile.stubGetTransactions())
       // eslint-disable-next-line no-await-in-loop
-      await profile.stubGetPrisonsByAgencyType()
+      await Promise.all(profile.stubGetAgencies())
       // eslint-disable-next-line no-await-in-loop
       await profile.stubGetDamageObligations()
       // eslint-disable-next-line no-await-in-loop

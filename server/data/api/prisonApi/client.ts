@@ -4,7 +4,6 @@ import i18next from 'i18next'
 import { EventsData, PrisonerEvent } from '../../../@types/launchpad'
 import {
   Account,
-  Agency,
   OffenderDamageObligation,
   OffenderTransactionHistoryDto,
   ScheduledEvent,
@@ -166,21 +165,6 @@ export default class PrisonApiClient {
         error,
       )
       throw new Error('Failed to fetch damage obligations')
-    }
-  }
-
-  async getPrisonsByAgencyType(type: string, prisonerId: string, agencyId: string): Promise<Agency[] | null> {
-    try {
-      return await this.restClient.get(
-        {
-          path: `/api/agencies/type/${type}`,
-        },
-        prisonerId,
-        agencyId,
-      )
-    } catch (error) {
-      logger.error(formatLogMessage(`Error fetching prisons by agency type: ${type}`, prisonerId, agencyId), error)
-      throw new Error('Failed to fetch prisons')
     }
   }
 

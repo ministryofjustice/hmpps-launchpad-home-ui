@@ -242,7 +242,7 @@ const damageObligations = [
   },
 ]
 
-const prisonsByAgencyType = [
+const agencies = [
   { agencyId: 'BWI', description: 'Berwyn (HMP)' },
   { agencyId: 'CFI', description: 'Cardiff (HMP)' },
 ]
@@ -300,19 +300,21 @@ export default {
       },
     }),
 
-  // Prison API - Agency list used to map transaction rows to prisons
-  stubGetPrisonsByAgencyType: () =>
-    stubFor({
-      request: {
-        method: 'GET',
-        urlPattern: '/api/agencies/type/INST',
-      },
-      response: {
-        status: 200,
-        headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-        jsonBody: prisonsByAgencyType,
-      },
-    }),
+  // Prison register API - Agencies used to map transaction rows to prisons
+  stubGetAgencies: () =>
+    agencies.map(agency =>
+      stubFor({
+        request: {
+          method: 'GET',
+          url: `/api/agencies/${agency.agencyId}`,
+        },
+        response: {
+          status: 200,
+          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+          jsonBody: agency,
+        },
+      }),
+    ),
 
   // Prison API - Transaction history used by the money tables
   stubGetTransactions: (prisonerId = 'G3682UE') =>
