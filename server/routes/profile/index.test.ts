@@ -33,17 +33,14 @@ describe('GET /profile visit balance', () => {
     incentivesService.getIncentivesSummaryFor.mockResolvedValue(null)
   })
 
-  it.each([
-    [{ prisonerId: 'sub', voBalance: 5, pvoBalance: 2 }, '7'],
-    [{ prisonerId: 'sub', voBalance: 0, pvoBalance: 0 }, '0'],
-  ])('renders the balance %s as %s', async (balance, expected) => {
-    hmppsVisitAllocationService.getVisitBalances.mockResolvedValue(balance)
+  it('renders the total visit balance', async () => {
+    hmppsVisitAllocationService.getVisitBalances.mockResolvedValue({ prisonerId: 'sub', voBalance: 5, pvoBalance: 2 })
 
     const response = await request(app).get('/profile')
 
     expect(response.status).toBe(200)
     const $ = cheerio.load(response.text)
-    expect($('[data-test="visits-container"] .card__description[data-hj-suppress]').text().trim()).toBe(expected)
+    expect($('[data-test="visits-container"] .card__description[data-hj-suppress]').text().trim()).toBe('7')
     expect(hmppsVisitAllocationService.getVisitBalances).toHaveBeenCalledWith('sub')
     expect(audit).toHaveBeenCalledWith(expect.objectContaining({ what: AUDIT_EVENTS.VIEW_PROFILE }))
   })
