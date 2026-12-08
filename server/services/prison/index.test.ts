@@ -4,7 +4,6 @@ import { HmppsAuthClient, PrisonApiClient, RestClientBuilder } from '../../data'
 
 import { eventsSummary } from '../../utils/mocks/events'
 import { staffUser } from '../../utils/mocks/user'
-import { visitBalances } from '../../utils/mocks/visitors'
 
 jest.mock('../../data')
 
@@ -68,21 +67,6 @@ describe('PrisonerProfileService', () => {
       expect(hmppsAuthClient.getSystemClientToken).toHaveBeenCalled()
       expect(prisonApiClientFactory).toHaveBeenCalledWith(mockToken)
       expect(prisonApiClient.getUserById).toHaveBeenCalledWith(mockUserId, mockPrisonerId, mockAgencyId)
-    })
-  })
-
-  describe('getVisitBalances', () => {
-    it('should return the visit balances for the prisoner', async () => {
-      hmppsAuthClient.getSystemClientToken.mockResolvedValue(mockToken)
-      prisonApiClientFactory.mockReturnValue(prisonApiClient)
-      prisonApiClient.getVisitBalances.mockResolvedValue(visitBalances)
-
-      const result = await prisonService.getVisitBalances(mockPrisonerId, mockAgencyId)
-
-      expect(result).toEqual(visitBalances)
-      expect(hmppsAuthClient.getSystemClientToken).toHaveBeenCalled()
-      expect(prisonApiClientFactory).toHaveBeenCalledWith(mockToken)
-      expect(prisonApiClient.getVisitBalances).toHaveBeenCalledWith(mockPrisonerId, mockAgencyId)
     })
   })
 })

@@ -8,7 +8,6 @@ import {
   OffenderTransactionHistoryDto,
   ScheduledEvent,
   UserDetail,
-  VisitBalances,
   VisitDetails,
 } from '../../../@types/prisonApiTypes'
 
@@ -211,24 +210,6 @@ export default class PrisonApiClient {
     } catch (error) {
       logger.error(
         formatLogMessage(`Error fetching next visit for bookingId: ${bookingId}`, prisonerId, agencyId),
-        error,
-      )
-      return null
-    }
-  }
-
-  async getVisitBalances(prisonerId: string, agencyId: string): Promise<VisitBalances | null> {
-    try {
-      return await this.restClient.get(
-        {
-          path: `/api/bookings/offenderNo/${prisonerId}/visit/balances`,
-        },
-        prisonerId,
-        agencyId,
-      )
-    } catch (error) {
-      logger.error(
-        formatLogMessage(`Error fetching visit balances for prisonerId: ${prisonerId}`, prisonerId, agencyId),
         error,
       )
       return null

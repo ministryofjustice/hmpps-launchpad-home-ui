@@ -49,7 +49,7 @@ export default async function globalSetup() {
       // eslint-disable-next-line no-await-in-loop
       await profile.stubGetNextVisit()
       // eslint-disable-next-line no-await-in-loop
-      await profile.stubGetVisitBalances()
+      await profile.stubGetVisitAllocationBalance()
       // eslint-disable-next-line no-await-in-loop
       await profile.stubHasAdjudications()
       // eslint-disable-next-line no-await-in-loop

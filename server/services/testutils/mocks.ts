@@ -1,5 +1,6 @@
 import {
   AdjudicationsService,
+  HmppsVisitAllocationService,
   IncentivesService,
   LaunchpadAuthService,
   LinksService,
@@ -14,6 +15,9 @@ jest.mock('..')
 
 export const createMockAdjucationsService = () =>
   new AdjudicationsService(null, null) as jest.Mocked<AdjudicationsService>
+
+export const createMockHmppsVisitAllocationService = () =>
+  new HmppsVisitAllocationService(null, null) as jest.Mocked<HmppsVisitAllocationService>
 
 export const createMockLinksService = () => new LinksService() as jest.Mocked<LinksService>
 

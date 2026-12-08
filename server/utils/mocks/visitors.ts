@@ -1,6 +1,6 @@
-import { VisitBalances } from '../../@types/prisonApiTypes'
 import { PrisonerContact } from '../../@types/prisonerContactRegistryApiTypes'
 
+// eslint-disable-next-line import/prefer-default-export
 export const prisonerContact: PrisonerContact = {
   personId: 3735390,
   firstName: 'firstName',
@@ -38,11 +38,4 @@ export const prisonerContact: PrisonerContact = {
     primary: false,
     noFixedAddress: false,
   },
-}
-
-export const visitBalances: VisitBalances = {
-  remainingVo: 26,
-  remainingPvo: 0,
-  latestIepAdjustDate: '2017-03-31',
-  latestPrivIepAdjustDate: '2024-10-01',
 }

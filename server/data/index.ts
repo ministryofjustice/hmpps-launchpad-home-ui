@@ -1,5 +1,6 @@
 import AdjudicationsApiClient from './api/adjudicationsApi/client'
 import HmppsAuthClient from './api/hmppsAuth/client'
+import HmppsVisitAllocationApiClient from './api/hmppsVisitAllocationApi/client'
 import IncentivesApiClient from './api/incentivesApi/client'
 import LaunchpadAuthClient from './api/launchpadAuth/client'
 import LocationApiClient from './api/locationApi/client'
@@ -20,6 +21,8 @@ export const dataAccess = () => ({
   prisonApiClientBuilder: ((token: string) => new PrisonApiClient(token)) as RestClientBuilder<PrisonApiClient>,
   prisonRegisterApiClientBuilder: ((token: string) =>
     new PrisonRegisterApiClient(token)) as RestClientBuilder<PrisonRegisterApiClient>,
+  hmppsVisitAllocationApiClientBuilder: ((token: string) =>
+    new HmppsVisitAllocationApiClient(token)) as RestClientBuilder<HmppsVisitAllocationApiClient>,
   incentivesApiClientBuilder: ((token: string) =>
     new IncentivesApiClient(token)) as RestClientBuilder<IncentivesApiClient>,
   adjudicationsApiClientBuilder: ((token: string) =>
@@ -38,6 +41,7 @@ export type DataAccess = ReturnType<typeof dataAccess>
 export {
   AdjudicationsApiClient,
   HmppsAuthClient,
+  HmppsVisitAllocationApiClient,
   IncentivesApiClient,
   LaunchpadAuthClient,
   LocationApiClient,

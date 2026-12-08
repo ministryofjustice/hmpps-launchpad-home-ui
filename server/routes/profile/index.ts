@@ -45,8 +45,8 @@ export default function routes(services: Services): Router {
       establishment.agency_id,
     )
 
-    const visitBalances = await services.prisonService.getVisitBalances(req.user.idToken.sub, establishment.agency_id)
-    const visitsRemaining = visitBalances ? visitBalances.remainingPvo + visitBalances.remainingVo : 'N/A'
+    const visitBalances = await services.hmppsVisitAllocationService.getVisitBalances(idToken.sub)
+    const visitsRemaining = visitBalances.pvoBalance + visitBalances.voBalance
 
     const isAdjudicationsEnabled = isFeatureEnabled(Features.Adjudications, establishment.agency_id)
     const isSocialVisitorsEnabled = isFeatureEnabled(Features.SocialVisitors, establishment.agency_id)
