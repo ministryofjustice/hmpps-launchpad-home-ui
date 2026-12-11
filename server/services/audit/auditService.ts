@@ -1,7 +1,9 @@
-import { auditService as auditClient } from '@ministryofjustice/hmpps-audit-client'
+import { createAnalyticsService } from '@ministryofjustice/hmpps-prisoner-facing-web-analytics'
 import config from '../../config'
 import logger from '../../../logger'
 import { formatLogMessage } from '../../utils/utils'
+
+const analyticsService = createAnalyticsService(logger) // Where logger is a bunyan logger or console
 
 export const enum AUDIT_EVENTS {
   ERROR_PAGE = 'ERROR_PAGE',
@@ -34,22 +36,20 @@ export const auditService: AuditService = {
   audit: async ({ what, idToken, details }: AuditEvent) => {
     if (config.audit.enabled === 'true') {
       try {
-        await auditClient.sendAuditMessage({
-          action: what,
+        const message = {
+          what,
           who: idToken! ? idToken.sub : '',
           service: config.audit.serviceName,
-          details: JSON.stringify({
+          details: {
             ...details,
             agencyId: idToken! ? idToken.establishment.agency_id : '',
-          }),
-        })
+          },
+        }
+        const response = await analyticsService.logAnalytics(message)
+        logger.info(`Sent Message to PFS Web Analytics with id ${response.MessageId}`)
       } catch (error) {
         logger.error(
-          formatLogMessage(
-            `Error logging user audit entry`,
-            idToken! ? idToken.sub : '',
-            idToken! ? idToken.establishment.agency_id : '',
-          ),
+          formatLogMessage(`Error sending message to SNS topic!`, idToken! ? idToken.establishment.agency_id : ''),
           error,
         )
       }

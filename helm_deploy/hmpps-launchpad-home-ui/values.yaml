@@ -44,7 +44,7 @@ generic-service:
     REDIS_TLS_ENABLED: 'true'
     TOKEN_VERIFICATION_ENABLED: 'true'
     REFRESH_CHECK_TIMEOUT_IN_MINUTES: 1
-    AUDIT_ENABLED: 'false'
+    PFS_WEB_ANALYTICS_ENABLED: 'true'
     AUDIT_SERVICE_NAME: 'hmpps-launchpad-home-ui'
     AUDIT_SQS_REGION: 'eu-west-2'
 
@@ -69,6 +69,10 @@ generic-service:
       REDIS_AUTH_TOKEN: 'auth_token'
     sqs-hmpps-prisoner-audit-secret:
       AUDIT_SQS_QUEUE_URL: "sqs_queue_url"
+    hmpps-pfs-web-analytics-sns:
+      PFS_SNS_ANALYTICS_ARN: "analytics_arn"
+      PFS_SNS_AUDIT_ARN: "audit_arn"
+      PFS_SNS_COMMON_ARN: "common_arn"
 
   allowlist:
     groups:
