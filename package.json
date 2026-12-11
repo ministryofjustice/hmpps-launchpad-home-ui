@@ -77,7 +77,7 @@
     "govuk-frontend": "^5.14.0",
     "helmet": "^8.3.0",
     "http-errors": "^2.0.1",
-    "i18next": "^26.7.2",
+    "i18next": "^27.2.11",
     "i18next-fs-backend": "^2.7.3",
     "i18next-http-middleware": "^3.11.1",
     "jwt-decode": "^4.0.0",
