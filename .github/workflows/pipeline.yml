@@ -116,7 +116,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Download shard results
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: integration-test-shard-*
           path: shard-results
