@@ -60,8 +60,8 @@
     "@ministryofjustice/hmpps-monitoring": "2.2.0",
     "@ministryofjustice/hmpps-prisoner-auth": "0.0.14",
     "@ministryofjustice/hmpps-prisoner-facing-components": "0.0.17",
-    "@sentry/node": "^11.24.0",
-    "@sentry/profiling-node": "^11.24.0",
+    "@sentry/node": "^11.25.0",
+    "@sentry/profiling-node": "^11.25.0",
     "agentkeepalive": "^4.6.0",
     "body-parser": "^2.4.0",
     "bunyan": "^1.8.15",
@@ -129,7 +129,7 @@
     "jest-html-reporter": "^4.4.3",
     "jest-junit": "^17.0.0",
     "jsonwebtoken": "^9.0.3",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.7.0",
     "nock": "^14.0.17",
     "nodemon": "^3.1.14",
     "playwright": "1.65.2",
@@ -143,10 +143,10 @@
   },
   "overrides": {
     "@opentelemetry/core": "^2.12.1",
-    "@opentelemetry/instrumentation-http": "^0.223.2",
+    "@opentelemetry/instrumentation-http": "^0.302.0",
     "minimatch@9 || 10 || 11": "^11.0.10",
     "glob": "^14.0.9",
     "moment": "^2.31.0",
-    "tar": "^8.1.5"
+    "tar": "^8.1.6"
   }
 }
