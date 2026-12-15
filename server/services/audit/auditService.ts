@@ -48,7 +48,7 @@ export class AuditService {
         logger.info(`Sent Message to PFS Web Analytics with id ${response.MessageId}`)
       } catch (error) {
         logger.error(
-          formatLogMessage(`Error sending message to SNS topic!`, idToken! ? idToken.establishment.agency_id : ''),
+          formatLogMessage(`Error sending message to SNS topic`, idToken! ? idToken.establishment.agency_id : ''),
           error,
         )
       }
