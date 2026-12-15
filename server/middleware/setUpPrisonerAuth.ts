@@ -24,6 +24,7 @@ const prisonerAuth = new PrisonerAuth({
   onLoginSuccessCallback: async user => {
     await auditService.audit({ what: AUDIT_EVENTS.LOGGED_IN, idToken: user.idToken })
   },
+  scope: ['user.basic.read', 'user.establishment.read', 'user.booking.read'],
 })
 
 passport.use('prisoner-auth', prisonerAuth.passportStrategy())
