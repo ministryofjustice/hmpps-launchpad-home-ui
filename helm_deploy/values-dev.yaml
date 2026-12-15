@@ -32,7 +32,7 @@ generic-service:
     CONTENT_HUB_LEGACY_URL: 'https://bedford-prisoner-content-hub-development.apps.live.cloud-platform.service.justice.gov.uk'
     GA4_SITE_ID: 'G-EJVJ26SLFY'
     ENVIRONMENT_NAME: DEV
-    AUDIT_ENABLED: 'true'
+    PFS_WEB_ANALYTICS_ENABLED: 'true'
 
   allowlist:
     groups:

@@ -12,8 +12,6 @@ function get<T>(name: string, fallback: T, options = { requireInProduction: fals
 
 const requiredInProduction = { requireInProduction: true }
 
-const serviceName = 'hmpps-launchpad-home-ui'
-
 export class AgentConfig {
   timeout: number
 
@@ -190,9 +188,8 @@ export default {
       agent: new AgentConfig(Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000))),
     },
   },
-  audit: {
-    enabled: get('AUDIT_ENABLED', 'false', requiredInProduction),
-    serviceName: get('AUDIT_SERVICE_NAME', serviceName, requiredInProduction),
+  webAnalytics: {
+    enabled: get('PFS_WEB_ANALYTICS_ENABLED', 'false', requiredInProduction),
   },
   domain: get('INGRESS_URL', 'http://localhost:3000', requiredInProduction),
   establishments: [
