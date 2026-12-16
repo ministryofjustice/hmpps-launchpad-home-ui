@@ -57,7 +57,7 @@ jobs:
         shard: [1, 2, 3, 4, 5]
     services:
       wiremock:
-        image: wiremock/wiremock:3.13.2
+        image: wiremock/wiremock:3.13.3
         ports:
           - 9091:8080
         options: >-
