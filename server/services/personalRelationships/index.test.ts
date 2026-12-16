@@ -25,8 +25,8 @@ describe('PersonalRelationshipsService', () => {
 
     await expect(service.getContactNames([1234, 5678, 1234])).resolves.toEqual(
       new Map([
-        [1234, 'John Smith'],
-        [5678, 'Jane Smith'],
+        [1234, { firstName: 'John', lastName: 'Smith' }],
+        [5678, { firstName: 'Jane', lastName: 'Smith' }],
       ]),
     )
     expect(auth.getSystemClientToken).toHaveBeenCalledTimes(1)

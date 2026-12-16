@@ -376,13 +376,19 @@ export default {
     stubFor({
       request: {
         method: 'GET',
-        url: '/contact/search',
-        queryParameters: { contactId: { equalTo: String(contactId) } },
+        urlPath: '/contact/search',
+        queryParameters: {
+          contactId: { equalTo: String(contactId) },
+          searchType: { equalTo: 'EXACT' },
+        },
       },
       response: {
         status: 200,
         headers: { 'Content-Type': 'application/json;charset=UTF-8' },
-        jsonBody: { firstName: 'John', lastName: 'Smith' },
+        jsonBody: {
+          content: [{ id: contactId, firstName: 'John', lastName: 'Smith' }],
+          page: { size: 10, number: 0, totalElements: 1, totalPages: 1 },
+        },
       },
     }),
 

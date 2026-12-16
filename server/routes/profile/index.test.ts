@@ -74,7 +74,9 @@ describe('GET /profile visit balance', () => {
       visitType: 'SOCIAL',
       visitors: [{ nomisPersonId: 1234 }, { nomisPersonId: 5678 }],
     })
-    personalRelationshipsService.getContactNames.mockResolvedValue(new Map([[1234, 'John Smith']]))
+    personalRelationshipsService.getContactNames.mockResolvedValue(
+      new Map([[1234, { firstName: 'John', lastName: 'Smith' }]]),
+    )
 
     const response = await request(app).get('/profile')
 
@@ -110,7 +112,7 @@ describe('GET /profile visit balance', () => {
     expect(personalRelationshipsService.getContactNames).not.toHaveBeenCalled()
   })
 
-  it('distinguishes unavailable visitor details from an empty visitor list', async () => {
+  it('shows no visitors when visitor details are unavailable', async () => {
     visitSchedulerService.getNextVisit.mockResolvedValue({
       startTimestamp: '2030-01-10T14:00:00',
       endTimestamp: '2030-01-10T15:30:00',
@@ -120,7 +122,7 @@ describe('GET /profile visit balance', () => {
     })
     const response = await request(app).get('/profile')
     expect(response.status).toBe(200)
-    expect(response.text).toContain('Visitor details unavailable')
+    expect(response.text).toContain('No visitors')
     expect(personalRelationshipsService.getContactNames).not.toHaveBeenCalled()
   })
 

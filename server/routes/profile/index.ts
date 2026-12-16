@@ -61,7 +61,7 @@ export default function routes(services: Services): Router {
     const visitors = nextVisit?.visitors
     const contactNames = visitors?.length
       ? await services.personalRelationshipsService.getContactNames(visitors.map(visitor => visitor.nomisPersonId))
-      : new Map<number, string>()
+      : new Map<number, { firstName: string; lastName: string }>()
     const nextVisitData = nextVisit
       ? {
           date: format(nextVisit.startTimestamp, DateFormats.LONG_PRETTY_DATE),
@@ -70,8 +70,8 @@ export default function routes(services: Services): Router {
           visitType: visitTypeDescriptions[nextVisit.visitType] || nextVisit.visitType,
           visitors:
             visitors?.map((visitor: { nomisPersonId: number }) => {
-              return contactNames.get(visitor.nomisPersonId) || null
-            }) ?? null,
+              return contactNames.get(visitor.nomisPersonId) || { firstName: 'Visitor name unavailable', lastName: '' }
+            }) ?? [],
         }
       : null
 
