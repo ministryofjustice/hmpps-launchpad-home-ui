@@ -28,7 +28,7 @@ generic-service:
     CONTENT_HUB_LEGACY_URL: 'https://bedford.content-hub.prisoner.service.justice.gov.uk'
     GA4_SITE_ID: 'G-7M5BW140G4'
     ENVIRONMENT_NAME: PROD
-    AUDIT_ENABLED: 'true'
+    PFS_WEB_ANALYTICS_ENABLED: 'true'
 
   allowlist:
     groups:
