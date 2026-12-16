@@ -348,30 +348,46 @@ export default {
       },
     }),
 
-  // Prison API - Next Visit endpoint
-  stubGetNextVisit: (bookingId = 'G6123VG') =>
+  // Visit Scheduler - future visits for the prisoner
+  stubGetNextVisit: (prisonerId = 'G3682UE') =>
     stubFor({
       request: {
         method: 'GET',
-        urlPattern: `/api/bookings/${bookingId}/visits/next.*`,
+        url: `/visits/search/future/${prisonerId}`,
+      },
+      response: {
+        status: 200,
+        headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+        jsonBody: [
+          {
+            prisonerId,
+            startTimestamp: '2035-02-15T14:00:00',
+            endTimestamp: '2035-02-15T15:30:00',
+            visitStatus: 'BOOKED',
+            visitType: 'SOCIAL',
+            visitors: [{ nomisPersonId: 1234 }],
+          },
+        ],
+      },
+    }),
+
+  // Personal Relationships API - contact names for scheduled visitors
+  stubGetContact: (contactId = 1234) =>
+    stubFor({
+      request: {
+        method: 'GET',
+        urlPath: '/contact/search',
+        queryParameters: {
+          contactId: { equalTo: String(contactId) },
+          searchType: { equalTo: 'EXACT' },
+        },
       },
       response: {
         status: 200,
         headers: { 'Content-Type': 'application/json;charset=UTF-8' },
         jsonBody: {
-          id: 'visit1',
-          bookingId,
-          startTime: '2025-02-15T14:00:00',
-          endTime: '2025-02-15T15:30:00',
-          visitTypeDescription: 'Social Visit',
-          visitors: [
-            {
-              personId: 'P123',
-              firstName: 'John',
-              lastName: 'Smith',
-              relationshipCode: 'FA',
-            },
-          ],
+          content: [{ id: contactId, firstName: 'John', lastName: 'Smith' }],
+          page: { size: 10, number: 0, totalElements: 1, totalPages: 1 },
         },
       },
     }),

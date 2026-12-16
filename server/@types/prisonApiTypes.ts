@@ -6,4 +6,3 @@ export type OffenderDamageObligation = components['schemas']['OffenderDamageObli
 export type OffenderTransactionHistoryDto = components['schemas']['OffenderTransactionHistoryDto']
 export type ScheduledEvent = components['schemas']['ScheduledEvent']
 export type UserDetail = components['schemas']['UserDetail']
-export type VisitDetails = components['schemas']['VisitDetails']
