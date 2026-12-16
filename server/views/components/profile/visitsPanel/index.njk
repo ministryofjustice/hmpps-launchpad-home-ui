@@ -4,7 +4,7 @@
 <div class="card-background grey">
   <div class="govuk-width-container" data-test="visits-container">
     <h2 class="govuk-heading-m">{{ t('profile.visits.visits') }}</h2>
-    
+
     <ul class="govuk-grid-row card-group">
       <li class="govuk-grid-column-one-quarter card-group__item">
         <div class="card card__content">
@@ -29,10 +29,12 @@
           </h3>
 
           <div class="hidden sensitive">
-            {% if visits.nextVisit.visitors.length %}
+            {% if visits.nextVisit.visitors === null %}
+              <strong>Visitor details unavailable</strong>
+            {% elif visits.nextVisit.visitors.length %}
               <ol>
                 {% for visitor in visits.nextVisit.visitors %}
-                  <li class="govuk-!-padding-bottom-2">{{ visitor.firstName }} {{ visitor.lastName }}</li>
+                  <li class="govuk-!-padding-bottom-2">{{ visitor if visitor else 'Visitor name unavailable' }}</li>
                 {% endfor %}
               </ol>
             {% else %}
@@ -62,4 +64,4 @@
     </a>
   </div>
 </div>
-{% endmacro %} 
+{% endmacro %}
