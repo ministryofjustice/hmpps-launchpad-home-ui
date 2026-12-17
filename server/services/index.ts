@@ -7,11 +7,9 @@ import LaunchpadAuthService from './launchpadAuth'
 import LinksService from './links'
 import LocationService from './location'
 import NomisMappingService from './nomisMapping'
-import PersonalRelationshipsService from './personalRelationships'
 import PrisonService from './prison'
 import PrisonRegisterService from './prisonRegister'
 import PrisonerContactRegistryService from './prisonerContactRegistry'
-import VisitSchedulerService from './visitScheduler'
 
 export type Services = ReturnType<typeof services>
 
@@ -25,11 +23,9 @@ export const services = () => {
     launchpadAuthClientBuilder,
     locationApiClientBuilder,
     nomisMappingApiClientBuilder,
-    personalRelationshipsApiClientBuilder,
     prisonApiClientBuilder,
     prisonRegisterApiClientBuilder,
     prisonerContactRegistryApiClientBuilder,
-    visitSchedulerApiClientBuilder,
   } = dataAccess()
 
   const adjudicationsService = new AdjudicationsService(hmppsAuthClient, adjudicationsApiClientBuilder)
@@ -44,11 +40,6 @@ export const services = () => {
   const nomisMappingService = new NomisMappingService(hmppsAuthClient, nomisMappingApiClientBuilder)
   const prisonService = new PrisonService(hmppsAuthClient, prisonApiClientBuilder)
   const prisonRegisterService = new PrisonRegisterService(hmppsAuthClient, prisonRegisterApiClientBuilder)
-  const visitSchedulerService = new VisitSchedulerService(hmppsAuthClient, visitSchedulerApiClientBuilder)
-  const personalRelationshipsService = new PersonalRelationshipsService(
-    hmppsAuthClient,
-    personalRelationshipsApiClientBuilder,
-  )
   const prisonerContactRegistryService = new PrisonerContactRegistryService(
     hmppsAuthClient,
     prisonerContactRegistryApiClientBuilder,
@@ -63,11 +54,9 @@ export const services = () => {
     linksService,
     locationService,
     nomisMappingService,
-    personalRelationshipsService,
     prisonerContactRegistryService,
     prisonService,
     prisonRegisterService,
-    visitSchedulerService,
   }
 }
 
@@ -79,9 +68,7 @@ export {
   LinksService,
   LocationService,
   NomisMappingService,
-  PersonalRelationshipsService,
   PrisonerContactRegistryService,
   PrisonService,
   PrisonRegisterService,
-  VisitSchedulerService,
 }

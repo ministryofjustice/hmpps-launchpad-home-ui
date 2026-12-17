@@ -8,11 +8,6 @@ import { isFeatureEnabled } from '../../utils/featureFlag/featureFlagUtils'
 import { formatBalances } from '../../utils/transactions/formatBalances'
 import { AUDIT_EVENTS, auditService } from '../../services/audit/auditService'
 
-const visitTypeDescriptions: Record<string, string> = {
-  SOCIAL: 'Social Contact',
-  SOCIAL_VIDEO: 'Social video',
-}
-
 export default function routes(services: Services): Router {
   const router = Router()
 
@@ -43,7 +38,7 @@ export default function routes(services: Services): Router {
       establishment.agency_id,
     )
 
-    const nextVisit = await services.visitSchedulerService.getNextVisit(idToken.sub)
+    const nextVisit = await services.prisonService.getNextVisit(booking.id, idToken.sub, establishment.agency_id)
     const transactionsBalances = await services.prisonService.getBalances(
       booking.id,
       idToken.sub,
@@ -58,22 +53,16 @@ export default function routes(services: Services): Router {
     const isTransactionsEnabled = isFeatureEnabled(Features.Transactions, establishment.agency_id)
     const isVisitsEnabled = isFeatureEnabled(Features.Visits, establishment.agency_id)
 
-    const visitors = nextVisit?.visitors
-    const contactNames = visitors?.length
-      ? await services.personalRelationshipsService.getContactNames(visitors.map(visitor => visitor.nomisPersonId))
-      : new Map<number, { firstName: string; lastName: string }>()
-    const nextVisitData = nextVisit
-      ? {
-          date: format(nextVisit.startTimestamp, DateFormats.LONG_PRETTY_DATE),
-          startTime: format(nextVisit.startTimestamp, DateFormats.PRETTY_TIME),
-          endTime: format(nextVisit.endTimestamp, DateFormats.PRETTY_TIME),
-          visitType: visitTypeDescriptions[nextVisit.visitType] || nextVisit.visitType,
-          visitors:
-            visitors?.map((visitor: { nomisPersonId: number }) => {
-              return contactNames.get(visitor.nomisPersonId) || { firstName: 'Visitor name unavailable', lastName: '' }
-            }) ?? [],
-        }
-      : null
+    const nextVisitData =
+      nextVisit && Object.keys(nextVisit).length > 0
+        ? {
+            date: format(nextVisit.startTime, DateFormats.LONG_PRETTY_DATE),
+            startTime: format(nextVisit.startTime, DateFormats.PRETTY_TIME),
+            endTime: nextVisit.endTime ? format(nextVisit.endTime, DateFormats.PRETTY_TIME) : '',
+            visitType: nextVisit.visitTypeDescription,
+            visitors: nextVisit.visitors,
+          }
+        : null
 
     await auditService.audit({ what: AUDIT_EVENTS.VIEW_PROFILE, idToken })
 

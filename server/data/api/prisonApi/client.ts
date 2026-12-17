@@ -8,6 +8,7 @@ import {
   OffenderTransactionHistoryDto,
   ScheduledEvent,
   UserDetail,
+  VisitDetails,
 } from '../../../@types/prisonApiTypes'
 
 import logger from '../../../../logger'
@@ -194,6 +195,24 @@ export default class PrisonApiClient {
         }),
       )
       throw new Error('Failed to fetch transactions')
+    }
+  }
+
+  async getNextVisit(bookingId: string, prisonerId: string, agencyId: string): Promise<VisitDetails | null> {
+    try {
+      return await this.restClient.get(
+        {
+          path: `/api/bookings/${bookingId}/visits/next?withVisitors=true`,
+        },
+        prisonerId,
+        agencyId,
+      )
+    } catch (error) {
+      logger.error(
+        formatLogMessage(`Error fetching next visit for bookingId: ${bookingId}`, prisonerId, agencyId),
+        error,
+      )
+      return null
     }
   }
 }
