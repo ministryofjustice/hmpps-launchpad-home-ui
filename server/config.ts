@@ -142,15 +142,6 @@ export default {
       },
       agent: new AgentConfig(Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000))),
     },
-    visitScheduler: {
-      url: get('VISIT_SCHEDULER_API_URL', 'http://localhost:8080', requiredInProduction),
-      healthPath: '/health/ping',
-      timeout: {
-        response: Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000)),
-        deadline: Number(get('PRISONER_DETAILS_API_TIMEOUT_DEADLINE', 10000)),
-      },
-      agent: new AgentConfig(Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000))),
-    },
     incentives: {
       url: get('INCENTIVES_API_URL', 'http://localhost:8080', requiredInProduction),
       healthPath: '/health/ping',
@@ -171,15 +162,6 @@ export default {
     },
     prisonerContactRegistry: {
       url: get('PRISONER_CONTACT_REGISTRY_API_URL', 'http://localhost:8080', requiredInProduction),
-      healthPath: '/health/ping',
-      timeout: {
-        response: Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000)),
-        deadline: Number(get('PRISONER_DETAILS_API_TIMEOUT_DEADLINE', 10000)),
-      },
-      agent: new AgentConfig(Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000))),
-    },
-    personalRelationships: {
-      url: get('PERSONAL_RELATIONSHIPS_API_URL', 'http://localhost:8080', requiredInProduction),
       healthPath: '/health/ping',
       timeout: {
         response: Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000)),
