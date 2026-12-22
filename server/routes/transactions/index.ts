@@ -4,12 +4,13 @@ import i18next from 'i18next'
 import * as z from 'zod'
 import { Features } from '../../constants/featureFlags'
 import { AccountCodes, AccountTypes, TransactionTypes } from '../../constants/transactions'
+import { SubAccountReferences } from '../../data/api/prisonerFinanceApi/client'
+import type { SubAccountReference } from '../../data/api/prisonerFinanceApi/client'
 import featureFlagMiddleware from '../../middleware/featureFlag/featureFlag'
 import type { Services } from '../../services'
 import { createDateSelectionRange } from '../../utils/date/date'
 import { createDamageObligationsTable } from '../../utils/transactions/createDamageObligationsTable'
 import { createTransactionTable } from '../../utils/transactions/createTransactionTable'
-import { getBalanceByAccountCode } from '../../utils/transactions/getBalanceByAccountCode'
 import { getConfig } from '../config'
 import { AUDIT_EVENTS, auditService } from '../../services/audit/auditService'
 import config from '../../config'
@@ -32,6 +33,7 @@ export default function routes(services: Services): Router {
     req: Request,
     res: Response,
     accountCode: string,
+    subAccountReference: SubAccountReference,
     selectedTab: (typeof TransactionTypes)[keyof typeof TransactionTypes],
   ) => {
     const language = req.language || i18next.language
@@ -57,7 +59,10 @@ export default function routes(services: Services): Router {
       idToken.sub,
       idToken.establishment.agency_id,
     )
-
+    const subAccountBalance = await services.prisonerFinanceService.getSubAccountBalance(
+      idToken.sub,
+      subAccountReference,
+    )
     const transactions = await services.prisonService.getTransactions(
       idToken.sub,
       accountCode,
@@ -88,7 +93,7 @@ export default function routes(services: Services): Router {
       config: getConfig(),
       data: {
         accountTypes: AccountTypes,
-        balance: getBalanceByAccountCode(balances, accountCode),
+        balance: (subAccountBalance.amount / 100).toFixed(2),
         dateSelectionRange,
         hasDamageObligations: balances.damageObligations > 0,
         selectedDate,
@@ -139,14 +144,29 @@ export default function routes(services: Services): Router {
   }
 
   const transactionRoutes = [
-    { path: ['/', '/spends'], accountCode: AccountCodes.SPENDS, transactionType: TransactionTypes.SPENDS },
-    { path: '/private', accountCode: AccountCodes.PRIVATE, transactionType: TransactionTypes.PRIVATE },
-    { path: '/savings', accountCode: AccountCodes.SAVINGS, transactionType: TransactionTypes.SAVINGS },
+    {
+      path: ['/', '/spends'],
+      accountCode: AccountCodes.SPENDS,
+      subAccountReference: SubAccountReferences.SPENDS,
+      transactionType: TransactionTypes.SPENDS,
+    },
+    {
+      path: '/private',
+      accountCode: AccountCodes.PRIVATE,
+      subAccountReference: SubAccountReferences.CASH,
+      transactionType: TransactionTypes.PRIVATE,
+    },
+    {
+      path: '/savings',
+      accountCode: AccountCodes.SAVINGS,
+      subAccountReference: SubAccountReferences.SAVINGS,
+      transactionType: TransactionTypes.SAVINGS,
+    },
   ]
 
-  transactionRoutes.forEach(({ path, accountCode, transactionType }) => {
+  transactionRoutes.forEach(({ path, accountCode, subAccountReference, transactionType }) => {
     router.get(path, featureFlagMiddleware(Features.Transactions), (req: Request, res: Response) => {
-      return renderTransactions(req, res, accountCode, transactionType)
+      return renderTransactions(req, res, accountCode, subAccountReference, transactionType)
     })
   })
 

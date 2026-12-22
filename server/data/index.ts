@@ -8,6 +8,7 @@ import NomisMappingApiClient from './api/nomisMappingApi/client'
 import PrisonApiClient from './api/prisonApi/client'
 import PrisonRegisterApiClient from './api/prisonRegisterApi/client'
 import PrisonerContactRegistryApiClient from './api/prisonerContactRegistryApi/client'
+import PrisonerFinanceApiClient from './api/prisonerFinanceApi/client'
 import applicationInfoSupplier from '../applicationInfo'
 
 import { createRedisClient } from './redisClient'
@@ -29,6 +30,8 @@ export const dataAccess = () => ({
     new AdjudicationsApiClient(token)) as RestClientBuilder<AdjudicationsApiClient>,
   prisonerContactRegistryApiClientBuilder: ((token: string) =>
     new PrisonerContactRegistryApiClient(token)) as RestClientBuilder<PrisonerContactRegistryApiClient>,
+  prisonerFinanceApiClientBuilder: ((token: string) =>
+    new PrisonerFinanceApiClient(token)) as RestClientBuilder<PrisonerFinanceApiClient>,
   launchpadAuthClientBuilder: ((token: string) =>
     new LaunchpadAuthClient(token)) as RestClientBuilder<LaunchpadAuthClient>,
   locationApiClientBuilder: ((token: string) => new LocationApiClient(token)) as RestClientBuilder<LocationApiClient>,
@@ -49,4 +52,5 @@ export {
   PrisonApiClient,
   PrisonRegisterApiClient,
   PrisonerContactRegistryApiClient,
+  PrisonerFinanceApiClient,
 }

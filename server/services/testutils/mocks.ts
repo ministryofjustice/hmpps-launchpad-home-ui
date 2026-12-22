@@ -9,6 +9,7 @@ import {
   PrisonService,
   PrisonRegisterService,
   PrisonerContactRegistryService,
+  PrisonerFinanceService,
 } from '..'
 
 jest.mock('..')
@@ -35,6 +36,9 @@ export const createMockPrisonRegisterService = () =>
 
 export const createMockPrisonerContactRegistryService = () =>
   new PrisonerContactRegistryService(null, null) as jest.Mocked<PrisonerContactRegistryService>
+
+export const createMockPrisonerFinanceService = () =>
+  new PrisonerFinanceService(null, null) as jest.Mocked<PrisonerFinanceService>
 
 export const createMockLaunchpadAuthService = () =>
   new LaunchpadAuthService(null, null) as jest.Mocked<LaunchpadAuthService>

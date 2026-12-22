@@ -124,6 +124,15 @@ export default {
       },
       agent: new AgentConfig(Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000))),
     },
+    prisonerFinance: {
+      url: get('PRISONER_FINANCE_API_URL', 'http://localhost:8080', requiredInProduction),
+      healthPath: '/health/ping',
+      timeout: {
+        response: Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000)),
+        deadline: Number(get('PRISONER_DETAILS_API_TIMEOUT_DEADLINE', 10000)),
+      },
+      agent: new AgentConfig(Number(get('PRISONER_DETAILS_API_TIMEOUT_RESPONSE', 10000))),
+    },
     prisonRegister: {
       url: get('PRISON_REGISTER_API_URL', 'http://localhost:8080', requiredInProduction),
       healthPath: '/health/ping',

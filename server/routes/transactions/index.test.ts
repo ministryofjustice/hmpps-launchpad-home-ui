@@ -2,7 +2,11 @@ import type { Express, NextFunction, Request, Response } from 'express'
 import request from 'supertest'
 import { AccountCodes } from '../../constants/transactions'
 
-import { createMockPrisonRegisterService, createMockPrisonService } from '../../services/testutils/mocks'
+import {
+  createMockPrisonerFinanceService,
+  createMockPrisonRegisterService,
+  createMockPrisonService,
+} from '../../services/testutils/mocks'
 
 import { balances } from '../../utils/mocks/balance'
 import { damageObligation, offenderTransaction } from '../../utils/mocks/transactions'
@@ -41,6 +45,7 @@ const auditServiceSpy = jest.spyOn(auditService, 'audit')
 
 const prisonService = createMockPrisonService()
 const prisonRegisterService = createMockPrisonRegisterService()
+const prisonerFinanceService = createMockPrisonerFinanceService()
 
 const mockServices = {
   prisonService,
@@ -52,6 +57,11 @@ describe('GET /transactions', () => {
     jest.clearAllMocks()
 
     auditServiceSpy.mockResolvedValue()
+    prisonerFinanceService.getSubAccountBalance.mockResolvedValue({
+      subAccountId: 'account-id',
+      balanceDateTime: '2026-01-01T00:00:00Z',
+      amount: 1250,
+    })
     prisonRegisterService.getAgencyDescription.mockImplementation(
       async agencyId =>
         new Map([
@@ -60,7 +70,7 @@ describe('GET /transactions', () => {
         ]).get(agencyId) || '',
     )
     app = appWithAllRoutes({
-      services: { prisonService, prisonRegisterService },
+      services: { prisonService, prisonRegisterService, prisonerFinanceService },
     })
   })
 
@@ -73,6 +83,8 @@ describe('GET /transactions', () => {
     expect(res.status).toBe(200)
     expect(res.text).toContain('Cookham Wood (HMP)')
     expect(mockServices.prisonService.getBalances).toHaveBeenCalledWith('12345', 'sub', '67890')
+    expect(prisonerFinanceService.getSubAccountBalance).toHaveBeenCalledWith('sub', 'SPENDS')
+    expect(res.text).toContain('£12.50')
     expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith(offenderTransaction.agencyId)
     expect(mockServices.prisonService.getTransactions).toHaveBeenCalledWith(
       'sub',
@@ -136,6 +148,8 @@ describe('GET /transactions', () => {
 
     expect(res.status).toBe(200)
     expect(mockServices.prisonService.getBalances).toHaveBeenCalledWith('12345', 'sub', '67890')
+    expect(prisonerFinanceService.getSubAccountBalance).toHaveBeenCalledWith('sub', 'CASH')
+    expect(res.text).toContain('£12.50')
     expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith(offenderTransaction.agencyId)
     expect(mockServices.prisonService.getTransactions).toHaveBeenCalledWith(
       'sub',
@@ -176,6 +190,8 @@ describe('GET /transactions', () => {
 
     expect(res.status).toBe(200)
     expect(mockServices.prisonService.getBalances).toHaveBeenCalledWith('12345', 'sub', '67890')
+    expect(prisonerFinanceService.getSubAccountBalance).toHaveBeenCalledWith('sub', 'SAVINGS')
+    expect(res.text).toContain('£12.50')
     expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith(offenderTransaction.agencyId)
     expect(mockServices.prisonService.getTransactions).toHaveBeenCalledWith(
       'sub',
@@ -221,6 +237,28 @@ describe('GET /transactions', () => {
     expect(mockServices.prisonService.getBalances).toHaveBeenCalledWith('12345', 'sub', '67890')
     expect(mockServices.prisonRegisterService.getAgencyDescription).toHaveBeenCalledWith(damageObligation.prisonId)
     expect(mockServices.prisonService.getDamageObligations).toHaveBeenCalledWith('sub', '67890')
+    expect(prisonerFinanceService.getSubAccountBalance).not.toHaveBeenCalled()
+  })
+
+  it('renders a zero finance balance', async () => {
+    prisonService.getBalances.mockResolvedValue(balances)
+    prisonService.getTransactions.mockResolvedValue([])
+    prisonerFinanceService.getSubAccountBalance.mockResolvedValue({
+      subAccountId: 'account-id',
+      balanceDateTime: '2026-01-01T00:00:00Z',
+      amount: 0,
+    })
+    const res = await request(app).get('/transactions/spends')
+    expect(res.status).toBe(200)
+    expect(res.text).toContain('£0.00')
+  })
+
+  it('returns an error when the finance API fails', async () => {
+    prisonService.getBalances.mockResolvedValue(balances)
+    prisonerFinanceService.getSubAccountBalance.mockRejectedValue(new Error('Finance unavailable'))
+    const res = await request(app).get('/transactions/spends')
+    expect(res.status).toBe(500)
+    expect(auditServiceSpy).not.toHaveBeenCalledWith(expect.objectContaining({ what: AUDIT_EVENTS.VIEW_TRANSACTIONS }))
   })
 
   it('renders descriptions for each transaction agency and handles missing IDs', async () => {
