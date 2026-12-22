@@ -7,6 +7,7 @@ import type { Services } from '../../services'
 import { isFeatureEnabled } from '../../utils/featureFlag/featureFlagUtils'
 import { formatBalances } from '../../utils/transactions/formatBalances'
 import { AUDIT_EVENTS, auditService } from '../../services/audit/auditService'
+import { SubAccountReferences } from '../../data/api/prisonerFinanceApi/client'
 
 export default function routes(services: Services): Router {
   const router = Router()
@@ -39,11 +40,16 @@ export default function routes(services: Services): Router {
     )
 
     const nextVisit = await services.prisonService.getNextVisit(booking.id, idToken.sub, establishment.agency_id)
-    const transactionsBalances = await services.prisonService.getBalances(
-      booking.id,
-      idToken.sub,
-      establishment.agency_id,
-    )
+    const [spends, cash, savings] = await Promise.all([
+      services.prisonerFinanceService.getSubAccountBalance(idToken.sub, SubAccountReferences.SPENDS),
+      services.prisonerFinanceService.getSubAccountBalance(idToken.sub, SubAccountReferences.CASH),
+      services.prisonerFinanceService.getSubAccountBalance(idToken.sub, SubAccountReferences.SAVINGS),
+    ])
+    const transactionsBalances = {
+      spends: spends.amount / 100,
+      cash: cash.amount / 100,
+      savings: savings.amount / 100,
+    }
 
     const visitBalances = await services.hmppsVisitAllocationService.getVisitBalances(idToken.sub)
     const visitsRemaining = visitBalances.pvoBalance + visitBalances.voBalance

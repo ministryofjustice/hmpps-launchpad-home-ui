@@ -300,6 +300,26 @@ export default {
       },
     }),
 
+  // Prisoner Finance API - Sub-account balances
+  stubGetFinanceBalances: (prisonerId = 'G3682UE') =>
+    ['SPENDS', 'CASH', 'SAVINGS'].map((reference, index) =>
+      stubFor({
+        request: {
+          method: 'GET',
+          url: `/accounts/${prisonerId}/money/balance/${reference}`,
+        },
+        response: {
+          status: 200,
+          headers: { 'Content-Type': 'application/json;charset=UTF-8' },
+          jsonBody: {
+            subAccountId: `00000000-0000-0000-0000-00000000000${index + 1}`,
+            balanceDateTime: '2026-01-01T00:00:00Z',
+            amount: [23450, 1200, 50000][index],
+          },
+        },
+      }),
+    ),
+
   // Prison register API - Agencies used to map transaction rows to prisons
   stubGetAgencies: () =>
     agencies.map(agency =>
