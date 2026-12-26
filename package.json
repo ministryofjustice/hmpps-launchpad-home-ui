@@ -145,7 +145,7 @@
     "@opentelemetry/core": "^2.12.1",
     "@opentelemetry/instrumentation-http": "^0.223.2",
     "minimatch@9 || 10 || 11": "^11.0.10",
-    "glob": "^14.0.9",
+    "glob": "^15.0.9",
     "moment": "^2.31.0",
     "tar": "^8.1.5"
   }
