@@ -7,10 +7,13 @@ import LaunchpadAuthService from './launchpadAuth'
 import LinksService from './links'
 import LocationService from './location'
 import NomisMappingService from './nomisMapping'
+import OfficialVisitsService from './officialVisits'
+import PersonalRelationshipsService from './personalRelationships'
 import PrisonService from './prison'
 import PrisonRegisterService from './prisonRegister'
 import PrisonerContactRegistryService from './prisonerContactRegistry'
 import PrisonerFinanceService from './prisonerFinance'
+import VisitSchedulerService from './visitScheduler'
 
 export type Services = ReturnType<typeof services>
 
@@ -24,10 +27,13 @@ export const services = () => {
     launchpadAuthClientBuilder,
     locationApiClientBuilder,
     nomisMappingApiClientBuilder,
+    officialVisitsApiClientBuilder,
+    personalRelationshipsApiClientBuilder,
     prisonApiClientBuilder,
     prisonRegisterApiClientBuilder,
     prisonerContactRegistryApiClientBuilder,
     prisonerFinanceApiClientBuilder,
+    visitSchedulerApiClientBuilder,
   } = dataAccess()
 
   const adjudicationsService = new AdjudicationsService(hmppsAuthClient, adjudicationsApiClientBuilder)
@@ -40,8 +46,14 @@ export const services = () => {
   const linksService = new LinksService()
   const locationService = new LocationService(hmppsAuthClient, locationApiClientBuilder)
   const nomisMappingService = new NomisMappingService(hmppsAuthClient, nomisMappingApiClientBuilder)
+  const officialVisitsService = new OfficialVisitsService(hmppsAuthClient, officialVisitsApiClientBuilder)
   const prisonService = new PrisonService(hmppsAuthClient, prisonApiClientBuilder)
   const prisonRegisterService = new PrisonRegisterService(hmppsAuthClient, prisonRegisterApiClientBuilder)
+  const visitSchedulerService = new VisitSchedulerService(hmppsAuthClient, visitSchedulerApiClientBuilder)
+  const personalRelationshipsService = new PersonalRelationshipsService(
+    hmppsAuthClient,
+    personalRelationshipsApiClientBuilder,
+  )
   const prisonerContactRegistryService = new PrisonerContactRegistryService(
     hmppsAuthClient,
     prisonerContactRegistryApiClientBuilder,
@@ -57,10 +69,13 @@ export const services = () => {
     linksService,
     locationService,
     nomisMappingService,
+    officialVisitsService,
+    personalRelationshipsService,
     prisonerContactRegistryService,
     prisonerFinanceService,
     prisonService,
     prisonRegisterService,
+    visitSchedulerService,
   }
 }
 
@@ -72,8 +87,11 @@ export {
   LinksService,
   LocationService,
   NomisMappingService,
+  OfficialVisitsService,
+  PersonalRelationshipsService,
   PrisonerContactRegistryService,
   PrisonerFinanceService,
   PrisonService,
   PrisonRegisterService,
+  VisitSchedulerService,
 }

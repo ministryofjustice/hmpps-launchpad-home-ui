@@ -151,12 +151,4 @@ export default class PrisonService {
       throw new Error('Failed to fetch damage obligations')
     }
   }
-
-  async getNextVisit(bookingId: string, prisonerId: string, agencyId: string) {
-    logger.info(formatLogMessage(`Fetching next visit for bookingId: ${bookingId}`, prisonerId, agencyId))
-    const token = await this.hmppsAuthClient.getSystemClientToken()
-    const prisonApiClient = this.prisonApiClientFactory(token)
-
-    return prisonApiClient.getNextVisit(bookingId, prisonerId, agencyId)
-  }
 }

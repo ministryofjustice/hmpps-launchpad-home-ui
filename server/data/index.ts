@@ -5,10 +5,13 @@ import IncentivesApiClient from './api/incentivesApi/client'
 import LaunchpadAuthClient from './api/launchpadAuth/client'
 import LocationApiClient from './api/locationApi/client'
 import NomisMappingApiClient from './api/nomisMappingApi/client'
+import OfficialVisitsApiClient from './api/officialVisitsApi/client'
+import PersonalRelationshipsApiClient from './api/personalRelationshipsApi/client'
 import PrisonApiClient from './api/prisonApi/client'
 import PrisonRegisterApiClient from './api/prisonRegisterApi/client'
 import PrisonerContactRegistryApiClient from './api/prisonerContactRegistryApi/client'
 import PrisonerFinanceApiClient from './api/prisonerFinanceApi/client'
+import VisitSchedulerApiClient from './api/visitSchedulerApi/client'
 import applicationInfoSupplier from '../applicationInfo'
 
 import { createRedisClient } from './redisClient'
@@ -32,11 +35,17 @@ export const dataAccess = () => ({
     new PrisonerContactRegistryApiClient(token)) as RestClientBuilder<PrisonerContactRegistryApiClient>,
   prisonerFinanceApiClientBuilder: ((token: string) =>
     new PrisonerFinanceApiClient(token)) as RestClientBuilder<PrisonerFinanceApiClient>,
+  visitSchedulerApiClientBuilder: ((token: string) =>
+    new VisitSchedulerApiClient(token)) as RestClientBuilder<VisitSchedulerApiClient>,
   launchpadAuthClientBuilder: ((token: string) =>
     new LaunchpadAuthClient(token)) as RestClientBuilder<LaunchpadAuthClient>,
   locationApiClientBuilder: ((token: string) => new LocationApiClient(token)) as RestClientBuilder<LocationApiClient>,
   nomisMappingApiClientBuilder: ((token: string) =>
     new NomisMappingApiClient(token)) as RestClientBuilder<NomisMappingApiClient>,
+  officialVisitsApiClientBuilder: ((token: string) =>
+    new OfficialVisitsApiClient(token)) as RestClientBuilder<OfficialVisitsApiClient>,
+  personalRelationshipsApiClientBuilder: ((token: string) =>
+    new PersonalRelationshipsApiClient(token)) as RestClientBuilder<PersonalRelationshipsApiClient>,
 })
 
 export type DataAccess = ReturnType<typeof dataAccess>
@@ -49,8 +58,11 @@ export {
   LaunchpadAuthClient,
   LocationApiClient,
   NomisMappingApiClient,
+  OfficialVisitsApiClient,
+  PersonalRelationshipsApiClient,
   PrisonApiClient,
   PrisonRegisterApiClient,
   PrisonerContactRegistryApiClient,
   PrisonerFinanceApiClient,
+  VisitSchedulerApiClient,
 }
